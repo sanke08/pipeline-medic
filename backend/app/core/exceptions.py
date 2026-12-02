@@ -80,6 +80,13 @@ class AuthorizationError(PipelineMedicError):
     error_code = "forbidden"
 
 
+class AuthenticationError(PipelineMedicError):
+    """Raised when authentication credentials or tokens are missing or invalid."""
+
+    status_code = status.HTTP_401_UNAUTHORIZED
+    error_code = "unauthorized"
+
+
 class DomainValidationError(PipelineMedicError):
     """Raised when input or state fails business validation rules."""
 

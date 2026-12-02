@@ -13,5 +13,13 @@
 - [x] Configure Ruff linting/formatting and Pytest (`backend/tests/test_health.py`)
 - [ ] Verify live Neon PostgreSQL connection (pending user `.env` `DATABASE_URL`)
 
-## Next: Phase 1 — Database Foundation and Workspace
-- User, Workspace, WorkspaceMember, Role definitions, Auth/RBAC, Workspace isolation, AuditEvent foundation.
+## Phase 1 — Database Foundation and Workspace
+- [x] Add `User`, `Workspace`, `WorkspaceMember`, `AuditEvent` ORM models and role/permission enums
+- [x] Add initial Alembic migration (`backend/migrations/versions/0001_phase1_foundation.py`)
+- [x] Implement password hashing and HMAC-SHA256 bearer token auth (`backend/app/core/security.py`)
+- [x] Implement centralized RBAC (`Owner`, `Data Engineer`, `Approver`, `Viewer`) in `backend/app/core/permissions.py`
+- [x] Implement repositories, services, workspace isolation dependencies, and `/api/v1/auth` + `/api/v1/workspaces` routes
+- [x] Add Phase 1 tests (`backend/tests/test_phase1_auth_and_workspaces.py`)
+
+## Next: Phase 2 — Data Environment and Asset Catalog
+- Source system models, pipeline registry, dataset registry, lineage relationships, and demonstration data seed.

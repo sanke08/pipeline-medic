@@ -64,6 +64,16 @@ class Settings(BaseSettings):
         description="Allowed CORS origins for the frontend.",
     )
 
+    auth_secret_key: str = Field(
+        default="dev-only-insecure-secret-change-in-production",
+        description="HMAC secret key used to sign authentication tokens.",
+    )
+    auth_token_ttl_minutes: int = Field(
+        default=1440,
+        ge=1,
+        description="Access token lifetime in minutes.",
+    )
+
 
 @lru_cache
 def get_settings() -> Settings:
